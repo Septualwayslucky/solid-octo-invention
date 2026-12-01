@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2910/2910791.png" />
   <title>SIM-SPPD Pribadi | Arsip & Analisis Perjalanan Dinas</title>
   <style>
     :root {
@@ -18,7 +24,6 @@
       --blue: #3b82f6;
       --green: #10b981;
       --red: #ef4444;
-      --purple: #8b5cf6;
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
       --radius: 14px;
     }
@@ -39,16 +44,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; transition: background 0.25s, color 0.25s; }
     
-    /* Utility */
     .hidden { display: none !important; }
     .flex { display: flex; }
     .flex-between { display: flex; justify-content: space-between; align-items: center; }
     .flex-wrap { flex-wrap: wrap; }
     .gap-1 { gap: 0.5rem; }
-    .gap-2 { gap: 1rem; }
     .mt-1 { margin-top: 0.5rem; }
     .mt-2 { margin-top: 1rem; }
-    .mt-3 { margin-top: 1.5rem; }
     .mb-1 { margin-bottom: 0.5rem; }
     .mb-2 { margin-bottom: 1rem; }
     .text-sm { font-size: 0.85rem; }
@@ -57,7 +59,6 @@
     .font-bold { font-weight: 700; }
     .text-right { text-align: right; }
 
-    /* Buttons & Inputs */
     button, .btn {
       cursor: pointer; border: none; border-radius: 10px; padding: 0.62rem 1.05rem;
       font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center;
@@ -80,7 +81,6 @@
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
     label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.32rem; }
 
-    /* Login Screen */
     #loginScreen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.2rem;
       background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 45%), var(--bg-main);
@@ -95,7 +95,6 @@
       letter-spacing: 0.5px; margin-bottom: 0.75rem;
     }
 
-    /* App Layout */
     .topbar {
       position: sticky; top: 0; z-index: 40; background: var(--bg-card);
       border-bottom: 1px solid var(--border); padding: 0.75rem 1.25rem;
@@ -127,41 +126,35 @@
       border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow);
     }
 
-    /* Grids */
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } }
 
-    .stat-card { position: relative; overflow: hidden; }
     .stat-card .val { font-size: 1.45rem; font-weight: 800; margin-top: 0.35rem; }
     .stat-card.gold { border-left: 4px solid var(--accent); }
     .stat-card.green { border-left: 4px solid var(--green); }
     .stat-card.red { border-left: 4px solid var(--red); }
     .stat-card.blue { border-left: 4px solid var(--blue); }
 
-    /* Table */
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 0.78rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); }
     th { background: var(--bg-input); color: var(--text-muted); font-weight: 700; white-space: nowrap; }
     tr:hover td { background: rgba(148, 163, 184, 0.05); }
 
-    /* Badges */
     .badge { padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.74rem; font-weight: 700; display: inline-block; }
     .badge-clean { background: rgba(16, 185, 129, 0.16); color: var(--green); }
     .badge-bruto { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
     .badge-pending { background: rgba(239, 68, 68, 0.16); color: var(--red); }
 
-    /* File Slot Box */
     .file-slot {
       border: 1px dashed var(--border); border-radius: 12px; padding: 0.85rem;
       background: var(--bg-input); display: flex; flex-direction: column; gap: 0.45rem;
     }
     .file-slot.has-file { border-style: solid; border-color: var(--green); }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); z-index: 60;
       display: flex; align-items: center; justify-content: center; padding: 1rem; overflow-y: auto;
@@ -171,14 +164,12 @@
       width: 100%; max-width: 880px; max-height: 92vh; overflow-y: auto; padding: 1.5rem;
     }
 
-    /* Bar Chart CSS */
     .bar-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
     .bar-label { width: 110px; font-size: 0.8rem; font-weight: 600; flex-shrink: 0; }
     .bar-track { flex: 1; height: 12px; background: var(--bg-input); border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 99px; }
     .bar-val { width: 115px; text-align: right; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
 
-    /* Toast */
     #toast {
       position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 99;
       background: #1e293b; color: #fff; border-left: 4px solid var(--accent);
@@ -189,16 +180,16 @@
 </head>
 <body>
 
-<!-- ==================== 1. HALAMAN LOGIN & KEAMANAN ==================== -->
+<!-- ==================== 1. HALAMAN LOGIN ==================== -->
 <div id="loginScreen">
   <div class="login-card">
-    <span class="brand-badge">SIM-SPPD PRIBADI • MULTI-TAHUN</span>
+    <span class="brand-badge">SIM-SPPD PWA • LAYAR PENUH</span>
     <h2 style="font-size: 1.45rem; margin-bottom: 0.25rem;">Arsip & Analisis SPT / SPD</h2>
     <p class="text-sm text-muted mb-2">Masuk untuk mengakses arsip perjalanan dinas & rincian keuangan.</p>
 
     <div id="apiSetupAlert" class="card mb-2" style="background: var(--accent-soft); border-color: var(--accent); padding: 0.85rem;">
       <p class="text-xs font-bold" style="color: var(--accent);">🔗 KONEKSI BACKEND GOOGLE APPS SCRIPT</p>
-      <p class="text-xs text-muted mt-1">Tempel URL Web App (<code>/exec</code>) dari Tahap 1 di bawah ini agar tersinkronisasi ke Google Sheets & Drive Anda:</p>
+      <p class="text-xs text-muted mt-1">URL Server Web App (<code>/exec</code>):</p>
       <input type="url" id="loginApiUrl" class="mt-1" placeholder="https://script.google.com/macros/s/.../exec" />
       <button type="button" class="btn-secondary btn-sm mt-1" onclick="saveApiUrlFromLogin()">Simpan URL Server</button>
     </div>
@@ -218,6 +209,8 @@
       <button type="submit" class="btn-primary" style="width: 100%; padding: 0.78rem;">Masuk ke Aplikasi</button>
     </form>
 
+    <button type="button" id="btnInstallPwa" class="btn-success mt-2 hidden" style="width: 100%;" onclick="installPwaApp()">📲 Instal Aplikasi ke Layar Utama HP</button>
+
     <div class="flex-between mt-2 text-xs">
       <button type="button" class="btn-secondary btn-sm" onclick="openResetModal()">Lupa PIN / Reset via Master Key</button>
       <button type="button" class="btn-secondary btn-sm" onclick="toggleTheme()">🌓 Tema</button>
@@ -227,7 +220,6 @@
 
 <!-- ==================== 2. APLIKASI UTAMA ==================== -->
 <div id="mainApp" class="hidden">
-  <!-- Topbar -->
   <header class="topbar">
     <div class="flex gap-1" style="align-items: center;">
       <div>
@@ -245,13 +237,12 @@
       </select>
 
       <span id="connStatus" class="status-pill status-online">● Online</span>
-      <button type="button" id="btnSyncNow" class="btn-secondary btn-sm" onclick="syncWithServer(true)" title="Sinkronkan dengan Google Sheets">🔄 Sinkron (<span id="queueCount">0</span>)</button>
-      <button type="button" class="btn-secondary btn-sm" onclick="toggleTheme()" title="Ganti Tema Gelap/Terang">🌓</button>
+      <button type="button" id="btnSyncNow" class="btn-secondary btn-sm" onclick="syncWithServer(true)">🔄 Sinkron (<span id="queueCount">0</span>)</button>
+      <button type="button" class="btn-secondary btn-sm" onclick="toggleTheme()">🌓</button>
       <button type="button" class="btn-danger btn-sm" onclick="logoutApp()">🔒 Kunci</button>
     </div>
   </header>
 
-  <!-- Navigasi Tab -->
   <nav class="nav-tabs">
     <button class="nav-tab active" data-tab="tabDashboard" onclick="switchTab('tabDashboard', this)">📊 Dashboard & Daftar SPT/SPD</button>
     <button class="nav-tab" data-tab="tabAnalisis" onclick="switchTab('tabAnalisis', this)">📈 Analisis Keuangan & Tujuan</button>
@@ -259,9 +250,8 @@
   </nav>
 
   <main class="container">
-    <!-- ==================== TAB 1: DASHBOARD & DAFTAR ==================== -->
+    <!-- TAB 1: DASHBOARD -->
     <section id="tabDashboard">
-      <!-- Kartu Statistik Utama -->
       <div class="grid-4 mb-2">
         <div class="card stat-card blue">
           <div class="text-xs text-muted font-bold">TOTAL PERJALANAN</div>
@@ -285,7 +275,6 @@
         </div>
       </div>
 
-      <!-- Bar Pencarian & Filter + Tombol Tambah -->
       <div class="card mb-2">
         <div class="flex-between flex-wrap gap-1 mb-1">
           <h3 style="font-size: 1rem;">🗂️ Arsip Perjalanan Dinas</h3>
@@ -293,7 +282,8 @@
         </div>
 
         <div class="grid-4 mt-1">
-          <input type="text" id="filterSearch" placeholder="Cari No. SPT, Tujuan, atau Keperluan..." oninput="renderTransactionTable()" />
+          <!-- Anti-Autofill Browser diterapkan di bawah ini -->
+          <input type="search" id="filterSearch" name="cari_arsip_sppd_unik" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" placeholder="Cari No. SPT, Tujuan, Nama, Keperluan..." oninput="renderTransactionTable()" />
           <select id="filterMonth" onchange="renderTransactionTable()">
             <option value="ALL">Semua Bulan</option>
             <option value="01">Januari</option><option value="02">Februari</option>
@@ -317,7 +307,6 @@
         </div>
       </div>
 
-      <!-- Tabel Data -->
       <div class="card" style="padding: 0;">
         <div class="table-wrap">
           <table>
@@ -340,7 +329,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: ANALISIS KEUANGAN & TUJUAN ==================== -->
+    <!-- TAB 2: ANALISIS -->
     <section id="tabAnalisis" class="hidden">
       <div class="card mb-2">
         <div class="flex-between flex-wrap gap-1">
@@ -397,10 +386,9 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: PENGATURAN MASTER (SUPER ADMIN) ==================== -->
+    <!-- TAB 3: PENGATURAN MASTER -->
     <section id="tabMaster" class="hidden">
       <div class="grid-2 mb-2">
-        <!-- Koneksi Server -->
         <div class="card">
           <h4>🔗 Koneksi Google Apps Script & Keamanan</h4>
           <p class="text-xs text-muted mb-1">Ubah URL Web App atau atur ulang PIN akun Anda di sini.</p>
@@ -414,7 +402,6 @@
           </div>
         </div>
 
-        <!-- Master Potongan Dinamis -->
         <div class="card">
           <div class="flex-between mb-1">
             <div>
@@ -428,7 +415,6 @@
         </div>
       </div>
 
-      <!-- Master Tarif -->
       <div class="card mb-2">
         <div class="flex-between mb-1">
           <div>
@@ -450,7 +436,6 @@
         <button type="button" class="btn-success btn-sm mt-2" onclick="saveMasterTarif()">💾 Simpan Master Tarif</button>
       </div>
 
-      <!-- Manajemen User 3 Level -->
       <div class="card">
         <div class="flex-between mb-1">
           <div>
@@ -486,7 +471,6 @@
     <form id="txForm" onsubmit="handleSaveTxForm(event)">
       <input type="hidden" id="f_ID_TRANSAKSI" />
 
-      <!-- Bagian A: Identitas Surat -->
       <div class="card mb-2" style="background: var(--bg-input);">
         <h4 class="text-sm mb-1" style="color: var(--accent);">1. Identitas Surat & Waktu Pelaksanaan</h4>
         <div class="grid-3">
@@ -551,7 +535,6 @@
         </div>
       </div>
 
-      <!-- Bagian B: Mode Hibrida Keuangan & Potongan Dinamis -->
       <div class="card mb-2" style="background: var(--bg-input);">
         <h4 class="text-sm mb-1" style="color: var(--accent);">2. Rincian Biaya Bruto & Kewajiban Potongan (Mode Hibrida — Bisa Diedit Manual)</h4>
         <div class="grid-4">
@@ -627,7 +610,6 @@
         </div>
       </div>
 
-      <!-- Bagian C: 5 Slot Arsip Google Drive -->
       <div class="card mb-2" style="background: var(--bg-input);">
         <h4 class="text-sm mb-1" style="color: var(--accent);">3. Arsip Digital Google Drive (5 Slot — Format PDF atau JPG)</h4>
         <p class="text-xs text-muted mb-1">File otomatis dinamai rapi & masuk ke folder Tahun / Bulan / Nomor SPT di Google Drive Anda.</p>
@@ -664,7 +646,7 @@
       <input type="password" id="resetMasterKey" placeholder="Contoh: SIMALUNGUN2026" />
     </div>
     <div class="mb-2">
-      <label>PIN Baru (6 Digit)</label>
+      <label>PIN Baru (Angka atau Huruf)</label>
       <input type="text" id="resetNewPin" placeholder="Masukkan PIN baru" />
     </div>
     <div class="flex-between">
@@ -679,13 +661,14 @@
 <script>
 /**
  * ============================================================================
- * LOGIKA FRONTEND OFFLINE-FIRST, KALKULATOR HIBRIDA & AUTO-SYNC
+ * KONFIGURASI URL SERVER PERMANEN (TANAM URL /exec ANDA DI BAWAH INI)
  * ============================================================================
  */
+const DEFAULT_EMBEDDED_API_URL = ''[https://script.google.com/macros/s/AKfycb.../exec](https://script.google.com/macros/s/AKfycb.../exec)';';
+
 const STORAGE_KEYS = {
   API_URL: 'sppd_api_url',
   THEME: 'sppd_theme',
-  SESSION: 'sppd_session',
   DATA: 'sppd_transactions',
   TARIF: 'sppd_master_tarif',
   POTONGAN: 'sppd_master_potongan',
@@ -693,8 +676,18 @@ const STORAGE_KEYS = {
   QUEUE: 'sppd_sync_queue'
 };
 
+function getInitialApiUrl() {
+  const saved = localStorage.getItem(STORAGE_KEYS.API_URL);
+  if (saved && saved.startsWith('https://')) return saved;
+  if (DEFAULT_EMBEDDED_API_URL && DEFAULT_EMBEDDED_API_URL.startsWith('https://')) {
+    localStorage.setItem(STORAGE_KEYS.API_URL, DEFAULT_EMBEDDED_API_URL);
+    return DEFAULT_EMBEDDED_API_URL;
+  }
+  return '';
+}
+
 let state = {
-  apiUrl: localStorage.getItem(STORAGE_KEYS.API_URL) || '',
+  apiUrl: getInitialApiUrl(),
   session: null,
   transactions: JSON.parse(localStorage.getItem(STORAGE_KEYS.DATA) || '[]'),
   tarif: JSON.parse(localStorage.getItem(STORAGE_KEYS.TARIF) || '[]'),
@@ -704,7 +697,6 @@ let state = {
   pendingFiles: {}
 };
 
-// Default Fallback Master jika belum pernah sync online
 if (state.tarif.length === 0) {
   state.tarif = [
     { ID_TARIF: 'TRF-01', TAHUN_BERLAKU: 2026, KATEGORI_WILAYAH: 'Dalam Kabupaten (Simalungun)', GOLONGAN: 'Golongan III', UANG_HARIAN: 150000, PAGU_PENGINAPAN: 0, AKTIF: 'YA' },
@@ -718,20 +710,45 @@ if (state.potongan.length === 0) {
   ];
 }
 
-// Inisialisasi Awal
+// Daftarkan Service Worker PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// Tombol Instal PWA di HP Android
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('btnInstallPwa');
+  if (btn) btn.classList.remove('hidden');
+});
+
+async function installPwaApp() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  const { outcome } = await deferredInstallPrompt.userChoice;
+  if (outcome === 'accepted') {
+    document.getElementById('btnInstallPwa').classList.add('hidden');
+  }
+  deferredInstallPrompt = null;
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
   document.documentElement.setAttribute('data-theme', savedTheme);
   if (state.apiUrl) {
     document.getElementById('loginApiUrl').value = state.apiUrl;
     document.getElementById('settingApiUrl').value = state.apiUrl;
+    document.getElementById('apiSetupAlert').classList.add('hidden');
   }
 
   updateOnlineIndicator();
   window.addEventListener('online', () => { updateOnlineIndicator(); processSyncQueue(); });
   window.addEventListener('offline', updateOnlineIndicator);
 
-  // Auto-Lock 15 menit tidak aktif
   let idleTimer;
   const resetIdle = () => {
     clearTimeout(idleTimer);
@@ -790,6 +807,7 @@ function saveApiUrlFromLogin() {
   state.apiUrl = url;
   localStorage.setItem(STORAGE_KEYS.API_URL, url);
   document.getElementById('settingApiUrl').value = url;
+  document.getElementById('apiSetupAlert').classList.add('hidden');
   showToast('✅ URL Server Google Apps Script tersimpan!');
 }
 
@@ -798,7 +816,6 @@ async function handleLoginSubmit(e) {
   const username = document.getElementById('loginUser').value.trim();
   const pin = document.getElementById('loginPin').value.trim();
 
-  // Jika online & ada API URL, verifikasi ke Google Sheets
   if (navigator.onLine && state.apiUrl) {
     try {
       showToast('Memverifikasi akun...');
@@ -815,11 +832,10 @@ async function handleLoginSubmit(e) {
     }
   }
 
-  // Fallback Login Offline (untuk Super Admin atau user tersimpan)
   if (username.toLowerCase() === 'septulucky' && pin === '202601') {
     enterApp({ username: 'septulucky', nama: 'Septuahdi Purba, S.E.', golongan: 'Golongan III', role: 'SUPER_ADMIN' });
   } else {
-    showToast('❌ Username/PIN salah atau belum pernah sinkron online.');
+    showToast('❌ Username/PIN salah atau URL server belum tersambung.');
   }
 }
 
@@ -829,7 +845,10 @@ function enterApp(user) {
   document.getElementById('mainApp').classList.remove('hidden');
   document.getElementById('userInfoLabel').textContent = `${user.nama} • ${user.role}`;
 
-  // Terapkan Hak Akses 3 Level
+  // Pastikan kotak pencarian selalu bersih saat baru masuk
+  const searchBox = document.getElementById('filterSearch');
+  if (searchBox) searchBox.value = '';
+
   const isAdmin = user.role === 'SUPER_ADMIN';
   const isEditor = user.role === 'SUPER_ADMIN' || user.role === 'OPERATOR';
   document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !isAdmin));
@@ -866,7 +885,7 @@ async function submitResetPin() {
   }
 }
 
-// ==================== API & SINKRONISASI OFFLINE-ONLINE ====================
+// ==================== API & SINKRONISASI ====================
 async function callApi(payload) {
   const response = await fetch(state.apiUrl, {
     method: 'POST',
@@ -958,7 +977,7 @@ function getFilteredTransactions(customMonth = null) {
       if (berkas === 'LENGKAP' && !lengkap) return false;
       if (berkas === 'KURANG' && lengkap) return false;
       if (q) {
-        const hay = `${t.NOMOR_SPT} ${t.NOMOR_SPD} ${t.TUJUAN_LOKASI} ${t.KEPERLUAN}`.toLowerCase();
+        const hay = `${t.NOMOR_SPT} ${t.NOMOR_SPD} ${t.TUJUAN_LOKASI} ${t.KEPERLUAN} ${t.NAMA_PEGAWAI}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
     }
@@ -1041,12 +1060,10 @@ function openFormModal(editId = null) {
   const form = document.getElementById('txForm');
   form.reset();
 
-  // Isi dropdown Kategori Wilayah dari Master Tarif
   const selWil = document.getElementById('f_KATEGORI_WILAYAH');
   const uniqueWil = [...new Set(state.tarif.map(x => x.KATEGORI_WILAYAH))];
   selWil.innerHTML = uniqueWil.map(w => `<option value="${w}">${w}</option>`).join('');
 
-  // Ambil default persentase potongan dari Master Potongan aktif
   const defPot = state.potongan.find(p => p.AKTIF === 'YA') || { PERSENTASE_DEFAULT: 10, BASIS_HITUNG: 'TOTAL_BRUTO' };
   document.getElementById('f_PERSEN_POTONGAN').value = defPot.PERSENTASE_DEFAULT || 0;
   document.getElementById('f_BASIS_POTONGAN').value = defPot.BASIS_HITUNG || 'TOTAL_BRUTO';
@@ -1064,7 +1081,6 @@ function openFormModal(editId = null) {
     document.getElementById('f_TAHUN_ANGGARAN').value = new Date().getFullYear();
   }
 
-  // Render 5 Slot File
   const slotContainer = document.getElementById('fileSlotsContainer');
   slotContainer.innerHTML = FILE_SLOTS.map(s => {
     const oldUrl = existing ? existing[s.field] : '';
@@ -1082,6 +1098,13 @@ function openFormModal(editId = null) {
       const el = document.getElementById('f_' + k);
       if (el) el.value = String(existing[k]).includes('T00:') ? String(existing[k]).slice(0,10) : existing[k];
     });
+    if (existing.DETAIL_POTONGAN_JSON) {
+      try {
+        const dp = JSON.parse(existing.DETAIL_POTONGAN_JSON);
+        if (dp.persen !== undefined) document.getElementById('f_PERSEN_POTONGAN').value = dp.persen;
+        if (dp.basis) document.getElementById('f_BASIS_POTONGAN').value = dp.basis;
+      } catch (e) {}
+    }
   } else {
     applyAutoTarif();
   }
@@ -1204,7 +1227,6 @@ async function handleSaveTxForm(e) {
     CREATED_BY: state.session ? state.session.username : 'septulucky'
   };
 
-  // Simpan instan ke Local Storage (Offline-First)
   const idx = state.transactions.findIndex(t => String(t.ID_TRANSAKSI) === String(record.ID_TRANSAKSI));
   if (idx >= 0) state.transactions[idx] = record;
   else state.transactions.unshift(record);
@@ -1229,7 +1251,6 @@ async function handleSaveTxForm(e) {
     } catch (err) {}
   }
 
-  // Jika offline, masukkan antrean sinkronisasi
   state.queue.push(apiPayload);
   localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(state.queue));
   updateOnlineIndicator();
@@ -1282,7 +1303,6 @@ function renderAnalisis() {
   document.getElementById('anPotongan').textContent = formatRupiah(pot);
   document.getElementById('anBersih').textContent = formatRupiah(bersih);
 
-  // Grafik Batang Lokasi
   const lokArr = Object.entries(lokMap).sort((a, b) => b[1].count - a[1].count);
   const maxCount = lokArr.length ? lokArr[0][1].count : 1;
   document.getElementById('chartLokasiContainer').innerHTML = lokArr.length === 0
@@ -1295,7 +1315,6 @@ function renderAnalisis() {
         </div>
       `).join('');
 
-  // Daftar Pengingat Tindak Lanjut
   document.getElementById('pendingChecklistContainer').innerHTML = pendingItems.length === 0
     ? '<p class="text-xs" style="color: var(--green);">🎉 Semua SPT pada periode ini sudah cair, lunas kewajiban, dan lengkap berkasnya!</p>'
     : pendingItems.map(p => {
@@ -1329,7 +1348,7 @@ function exportCsvAnalisis() {
   a.click();
 }
 
-// ==================== PENGATURAN MASTER (SUPER ADMIN) ====================
+// ==================== PENGATURAN MASTER ====================
 function updateApiUrlSetting() {
   const url = document.getElementById('settingApiUrl').value.trim();
   state.apiUrl = url;
@@ -1338,7 +1357,6 @@ function updateApiUrlSetting() {
 }
 
 function renderMasterSettings() {
-  // 1. Potongan
   document.getElementById('masterPotonganList').innerHTML = state.potongan.map((p, i) => `
     <div class="grid-3 mb-1">
       <input type="text" value="${p.NAMA_POTONGAN}" onchange="state.potongan[${i}].NAMA_POTONGAN=this.value" placeholder="Nama Potongan" />
@@ -1350,7 +1368,6 @@ function renderMasterSettings() {
     </div>
   `).join('');
 
-  // 2. Tarif
   document.getElementById('masterTarifBody').innerHTML = state.tarif.map((t, i) => `
     <tr>
       <td><input type="number" value="${t.TAHUN_BERLAKU}" style="width:80px" onchange="state.tarif[${i}].TAHUN_BERLAKU=Number(this.value)" /></td>
@@ -1362,7 +1379,6 @@ function renderMasterSettings() {
     </tr>
   `).join('');
 
-  // 3. Users
   document.getElementById('masterUserBody').innerHTML = state.users.map((u, i) => `
     <tr>
       <td><input type="text" value="${u.USERNAME}" onchange="state.users[${i}].USERNAME=this.value" /></td>
