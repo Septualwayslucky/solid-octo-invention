@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="dark-ocean">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -11,34 +11,101 @@
   <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2910/2910791.png" />
   <title>SIM-SPPD Pribadi | Arsip & Analisis Perjalanan Dinas</title>
   <style>
-    :root {
+    /* PALET INTI PILIHAN: OCEAN (#1FB58F), SAND (#EAB126), COCKTAIL (#F24C4E), PALM (#1B7B34) */
+    :root, [data-theme="dark-ocean"] {
       --bg-main: #0b1120;
       --bg-card: #131c31;
       --bg-input: #1e293b;
       --border: #283548;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --accent-soft: rgba(245, 158, 11, 0.14);
-      --blue: #3b82f6;
-      --green: #10b981;
-      --red: #ef4444;
+      --ocean: #1FB58F;
+      --ocean-hover: #179b79;
+      --ocean-soft: rgba(31, 181, 143, 0.16);
+      --sand: #EAB126;
+      --sand-soft: rgba(234, 177, 38, 0.16);
+      --cocktail: #F24C4E;
+      --cocktail-soft: rgba(242, 76, 78, 0.16);
+      --palm: #1B7B34;
+      --palm-soft: rgba(27, 123, 52, 0.24);
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
       --radius: 14px;
     }
 
-    [data-theme="light"] {
-      --bg-main: #f1f5f9;
+    [data-theme="clean-light"] {
+      --bg-main: #f4f6f9;
       --bg-card: #ffffff;
       --bg-input: #f8fafc;
       --border: #cbd5e1;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --accent-soft: rgba(217, 119, 6, 0.12);
+      --ocean: #1FB58F;
+      --ocean-hover: #169373;
+      --ocean-soft: rgba(31, 181, 143, 0.14);
+      --sand: #d49b14;
+      --sand-soft: rgba(234, 177, 38, 0.16);
+      --cocktail: #F24C4E;
+      --cocktail-soft: rgba(242, 76, 78, 0.14);
+      --palm: #1B7B34;
+      --palm-soft: rgba(27, 123, 52, 0.15);
       --shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="midnight-forest"] {
+      --bg-main: #07140e;
+      --bg-card: #0e2218;
+      --bg-input: #153123;
+      --border: #1f4733;
+      --text-main: #ecfdf5;
+      --text-muted: #86efac;
+      --ocean: #1FB58F;
+      --ocean-hover: #179b79;
+      --ocean-soft: rgba(31, 181, 143, 0.18);
+      --sand: #EAB126;
+      --sand-soft: rgba(234, 177, 38, 0.18);
+      --cocktail: #F24C4E;
+      --cocktail-soft: rgba(242, 76, 78, 0.18);
+      --palm: #259c44;
+      --palm-soft: rgba(27, 123, 52, 0.28);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="warm-sand"] {
+      --bg-main: #181410;
+      --bg-card: #241e18;
+      --bg-input: #312921;
+      --border: #463a2e;
+      --text-main: #fafaf9;
+      --text-muted: #d6d3d1;
+      --ocean: #1FB58F;
+      --ocean-hover: #179b79;
+      --ocean-soft: rgba(31, 181, 143, 0.16);
+      --sand: #EAB126;
+      --sand-soft: rgba(234, 177, 38, 0.18);
+      --cocktail: #F24C4E;
+      --cocktail-soft: rgba(242, 76, 78, 0.18);
+      --palm: #229640;
+      --palm-soft: rgba(27, 123, 52, 0.25);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="executive-navy"] {
+      --bg-main: #09152b;
+      --bg-card: #102342;
+      --bg-input: #17315c;
+      --border: #234680;
+      --text-main: #f8fafc;
+      --text-muted: #93c5fd;
+      --ocean: #1FB58F;
+      --ocean-hover: #179b79;
+      --ocean-soft: rgba(31, 181, 143, 0.18);
+      --sand: #EAB126;
+      --sand-soft: rgba(234, 177, 38, 0.18);
+      --cocktail: #F24C4E;
+      --cocktail-soft: rgba(242, 76, 78, 0.18);
+      --palm: #229640;
+      --palm-soft: rgba(27, 123, 52, 0.26);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -64,13 +131,14 @@
       font-weight: 600; font-size: 0.88rem; display: inline-flex; align-items: center;
       justify-content: center; gap: 0.45rem; transition: all 0.18s;
     }
-    .btn-primary { background: var(--accent); color: #0f172a; }
-    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary { background: var(--ocean); color: #06211a; font-weight: 700; }
+    .btn-primary:hover { background: var(--ocean-hover); transform: translateY(-1px); }
     .btn-secondary { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: var(--accent); }
-    .btn-success { background: var(--green); color: #fff; }
-    .btn-danger { background: rgba(239, 68, 68, 0.15); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.3); }
-    .btn-danger:hover { background: var(--red); color: #fff; }
+    .btn-secondary:hover { border-color: var(--ocean); }
+    .btn-success { background: var(--palm); color: #ffffff; }
+    .btn-success:hover { filter: brightness(1.1); }
+    .btn-danger { background: var(--cocktail-soft); color: var(--cocktail); border: 1px solid rgba(242, 76, 78, 0.35); }
+    .btn-danger:hover { background: var(--cocktail); color: #ffffff; }
     .btn-sm { padding: 0.38rem 0.72rem; font-size: 0.78rem; border-radius: 8px; }
 
     input, select, textarea {
@@ -78,12 +146,18 @@
       border: 1px solid var(--border); background: var(--bg-input);
       color: var(--text-main); font-size: 0.9rem; outline: none; transition: border 0.2s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus { border-color: var(--ocean); }
+    input.input-error { border-color: var(--cocktail) !important; background: var(--cocktail-soft); }
     label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.32rem; }
+
+    .dup-alert {
+      background: var(--cocktail-soft); border: 1px solid var(--cocktail); color: var(--text-main);
+      padding: 0.65rem 0.85rem; border-radius: 10px; font-size: 0.8rem; margin-top: 0.5rem;
+    }
 
     #loginScreen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.2rem;
-      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 45%), var(--bg-main);
+      background: radial-gradient(circle at top right, var(--ocean-soft), transparent 45%), var(--bg-main);
     }
     .login-card {
       width: 100%; max-width: 420px; background: var(--bg-card); border: 1px solid var(--border);
@@ -91,7 +165,7 @@
     }
     .brand-badge {
       display: inline-block; padding: 0.3rem 0.75rem; border-radius: 99px;
-      background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 700;
+      background: var(--ocean-soft); color: var(--ocean); font-size: 0.75rem; font-weight: 700;
       letter-spacing: 0.5px; margin-bottom: 0.75rem;
     }
 
@@ -104,9 +178,9 @@
       padding: 0.28rem 0.7rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700;
       display: inline-flex; align-items: center; gap: 0.4rem;
     }
-    .status-online { background: rgba(16, 185, 129, 0.15); color: var(--green); }
-    .status-offline { background: rgba(239, 68, 68, 0.15); color: var(--red); }
-    .status-syncing { background: rgba(59, 130, 246, 0.15); color: var(--blue); }
+    .status-online { background: var(--ocean-soft); color: var(--ocean); }
+    .status-offline { background: var(--cocktail-soft); color: var(--cocktail); }
+    .status-syncing { background: var(--sand-soft); color: var(--sand); }
 
     .nav-tabs {
       display: flex; gap: 0.45rem; padding: 0.75rem 1.25rem; background: var(--bg-main);
@@ -117,7 +191,7 @@
       border-radius: 10px; white-space: nowrap; border: 1px solid transparent;
     }
     .nav-tab.active {
-      background: var(--accent-soft); color: var(--accent); border-color: rgba(245, 158, 11, 0.35);
+      background: var(--ocean-soft); color: var(--ocean); border-color: rgba(31, 181, 143, 0.4);
     }
 
     .container { max-width: 1280px; margin: 0 auto; padding: 1.25rem; }
@@ -126,17 +200,19 @@
       border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow);
     }
 
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    @media (max-width: 1024px) { .grid-5 { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: 1fr; } }
-    @media (max-width: 640px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .grid-5, .grid-4, .grid-2 { grid-template-columns: 1fr; } }
 
     .stat-card .val { font-size: 1.45rem; font-weight: 800; margin-top: 0.35rem; }
-    .stat-card.gold { border-left: 4px solid var(--accent); }
-    .stat-card.green { border-left: 4px solid var(--green); }
-    .stat-card.red { border-left: 4px solid var(--red); }
-    .stat-card.blue { border-left: 4px solid var(--blue); }
+    .stat-card.ocean { border-left: 4px solid var(--ocean); }
+    .stat-card.sand { border-left: 4px solid var(--sand); }
+    .stat-card.cocktail { border-left: 4px solid var(--cocktail); }
+    .stat-card.palm { border-left: 4px solid var(--palm); }
 
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
@@ -145,15 +221,17 @@
     tr:hover td { background: rgba(148, 163, 184, 0.05); }
 
     .badge { padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.74rem; font-weight: 700; display: inline-block; }
-    .badge-clean { background: rgba(16, 185, 129, 0.16); color: var(--green); }
-    .badge-bruto { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
-    .badge-pending { background: rgba(239, 68, 68, 0.16); color: var(--red); }
+    .badge-clean { background: var(--palm-soft); color: #4ade80; border: 1px solid rgba(27, 123, 52, 0.45); }
+    [data-theme="clean-light"] .badge-clean { color: var(--palm); }
+    .badge-bruto { background: var(--sand-soft); color: var(--sand); }
+    .badge-pending { background: var(--cocktail-soft); color: var(--cocktail); }
+    .badge-drive { background: var(--ocean-soft); color: var(--ocean); text-decoration: none; }
 
     .file-slot {
       border: 1px dashed var(--border); border-radius: 12px; padding: 0.85rem;
       background: var(--bg-input); display: flex; flex-direction: column; gap: 0.45rem;
     }
-    .file-slot.has-file { border-style: solid; border-color: var(--green); }
+    .file-slot.has-file { border-style: solid; border-color: var(--ocean); }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); z-index: 60;
@@ -167,14 +245,14 @@
     .bar-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.65rem; }
     .bar-label { width: 110px; font-size: 0.8rem; font-weight: 600; flex-shrink: 0; }
     .bar-track { flex: 1; height: 12px; background: var(--bg-input); border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); border-radius: 99px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--ocean), var(--sand)); border-radius: 99px; }
     .bar-val { width: 115px; text-align: right; font-size: 0.8rem; font-weight: 700; flex-shrink: 0; }
 
     #toast {
       position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 99;
-      background: #1e293b; color: #fff; border-left: 4px solid var(--accent);
+      background: #131c31; color: #fff; border-left: 4px solid var(--ocean);
       padding: 0.85rem 1.2rem; border-radius: 10px; box-shadow: var(--shadow);
-      font-size: 0.88rem; font-weight: 600; max-width: 340px;
+      font-size: 0.88rem; font-weight: 600; max-width: 350px;
     }
   </style>
 </head>
@@ -184,11 +262,11 @@
 <div id="loginScreen">
   <div class="login-card">
     <span class="brand-badge">SIM-SPPD PWA • LAYAR PENUH</span>
-    <h2 style="font-size: 1.45rem; margin-bottom: 0.25rem;">Arsip & Analisis SPT / SPD</h2>
+    <h2 style="font-size: 1.45rem; margin-bottom: 0.25rem;" id="loginBrandTitle">Arsip & Analisis SPT / SPD</h2>
     <p class="text-sm text-muted mb-2">Masuk untuk mengakses arsip perjalanan dinas & rincian keuangan.</p>
 
-    <div id="apiSetupAlert" class="card mb-2" style="background: var(--accent-soft); border-color: var(--accent); padding: 0.85rem;">
-      <p class="text-xs font-bold" style="color: var(--accent);">🔗 KONEKSI BACKEND GOOGLE APPS SCRIPT</p>
+    <div id="apiSetupAlert" class="card mb-2" style="background: var(--sand-soft); border-color: var(--sand); padding: 0.85rem;">
+      <p class="text-xs font-bold" style="color: var(--sand);">🔗 KONEKSI BACKEND GOOGLE APPS SCRIPT</p>
       <p class="text-xs text-muted mt-1">URL Server Web App (<code>/exec</code>):</p>
       <input type="url" id="loginApiUrl" class="mt-1" placeholder="https://script.google.com/macros/s/.../exec" />
       <button type="button" class="btn-secondary btn-sm mt-1" onclick="saveApiUrlFromLogin()">Simpan URL Server</button>
@@ -211,9 +289,15 @@
 
     <button type="button" id="btnInstallPwa" class="btn-success mt-2 hidden" style="width: 100%;" onclick="installPwaApp()">📲 Instal Aplikasi ke Layar Utama HP</button>
 
-    <div class="flex-between mt-2 text-xs">
-      <button type="button" class="btn-secondary btn-sm" onclick="openResetModal()">Lupa PIN / Reset via Master Key</button>
-      <button type="button" class="btn-secondary btn-sm" onclick="toggleTheme()">🌓 Tema</button>
+    <div class="flex-between mt-2 text-xs gap-1">
+      <button type="button" class="btn-secondary btn-sm" onclick="openResetModal()">Lupa PIN / Reset</button>
+      <select id="loginThemeSelect" style="width: auto; padding: 0.35rem 0.6rem; font-size: 0.78rem;" onchange="setTheme(this.value)">
+        <option value="dark-ocean">🎨 Dark Ocean</option>
+        <option value="clean-light">☀️ Clean Light</option>
+        <option value="midnight-forest">🌲 Midnight Forest</option>
+        <option value="warm-sand">🏜️ Warm Sand Dark</option>
+        <option value="executive-navy">⚓ Executive Navy</option>
+      </select>
     </div>
   </div>
 </div>
@@ -223,7 +307,7 @@
   <header class="topbar">
     <div class="flex gap-1" style="align-items: center;">
       <div>
-        <div class="font-bold" style="font-size: 1.05rem;">📑 SIM-SPPD <span style="color: var(--accent);">PRO</span></div>
+        <div class="font-bold" style="font-size: 1.05rem;">📑 <span id="headerAppTitle">SIM-SPPD</span> <span style="color: var(--ocean);" id="headerAppBadge">PRO</span></div>
         <div class="text-xs text-muted" id="userInfoLabel">Septuahdi Purba, S.E. • SUPER ADMIN</div>
       </div>
     </div>
@@ -236,9 +320,16 @@
         <option value="ALL">Semua Tahun</option>
       </select>
 
+      <select id="themeSelector" style="width: auto; padding: 0.38rem 0.65rem; font-size: 0.8rem;" onchange="setTheme(this.value)" title="Pilih Tema Warna">
+        <option value="dark-ocean">🎨 Dark Ocean</option>
+        <option value="clean-light">☀️ Clean Light</option>
+        <option value="midnight-forest">🌲 Midnight Forest</option>
+        <option value="warm-sand">🏜️ Warm Sand Dark</option>
+        <option value="executive-navy">⚓ Executive Navy</option>
+      </select>
+
       <span id="connStatus" class="status-pill status-online">● Online</span>
       <button type="button" id="btnSyncNow" class="btn-secondary btn-sm" onclick="syncWithServer(true)">🔄 Sinkron (<span id="queueCount">0</span>)</button>
-      <button type="button" class="btn-secondary btn-sm" onclick="toggleTheme()">🌓</button>
       <button type="button" class="btn-danger btn-sm" onclick="logoutApp()">🔒 Kunci</button>
     </div>
   </header>
@@ -253,24 +344,24 @@
     <!-- TAB 1: DASHBOARD -->
     <section id="tabDashboard">
       <div class="grid-4 mb-2">
-        <div class="card stat-card blue">
+        <div class="card stat-card ocean">
           <div class="text-xs text-muted font-bold">TOTAL PERJALANAN</div>
-          <div class="val" id="statCount">0 SPT</div>
+          <div class="val" id="statCount" style="color: var(--ocean);">0 SPT</div>
           <div class="text-xs text-muted mt-1" id="statDays">0 Hari Perjalanan Dinas</div>
         </div>
-        <div class="card stat-card gold">
+        <div class="card stat-card sand">
           <div class="text-xs text-muted font-bold">TOTAL DANA BRUTO MASUK</div>
-          <div class="val" id="statBruto">Rp 0</div>
+          <div class="val" id="statBruto" style="color: var(--sand);">Rp 0</div>
           <div class="text-xs text-muted mt-1">Harian + Hotel + Transport</div>
         </div>
-        <div class="card stat-card red">
+        <div class="card stat-card cocktail">
           <div class="text-xs text-muted font-bold">KEWAJIBAN / POTONGAN</div>
-          <div class="val" id="statPotongan">Rp 0</div>
-          <div class="text-xs text-muted mt-1" id="statUnpaidAlert">0 SPT belum setor kewajiban</div>
+          <div class="val" id="statPotongan" style="color: var(--cocktail);">Rp 0</div>
+          <div class="text-xs text-muted mt-1" id="statUnpaidAlert">0 SPT belum tuntas pencairan/setoran</div>
         </div>
-        <div class="card stat-card green">
+        <div class="card stat-card palm">
           <div class="text-xs text-muted font-bold">TOTAL BERSIH DITERIMA</div>
-          <div class="val" id="statBersih">Rp 0</div>
+          <div class="val" id="statBersih" style="color: var(--ocean);">Rp 0</div>
           <div class="text-xs text-muted mt-1">Netto setelah kewajiban</div>
         </div>
       </div>
@@ -281,9 +372,8 @@
           <button type="button" class="btn-primary editor-only" onclick="openFormModal()">➕ Input SPT / SPD Baru</button>
         </div>
 
-        <div class="grid-4 mt-1">
-          <!-- Anti-Autofill Browser diterapkan di bawah ini -->
-          <input type="search" id="filterSearch" name="cari_arsip_sppd_unik" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" placeholder="Cari No. SPT, Tujuan, Nama, Keperluan..." oninput="renderTransactionTable()" />
+        <div class="grid-5 mt-1">
+          <input type="search" id="filterSearch" name="cari_arsip_sppd_unik" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly');" placeholder="Cari No. SPT, Tujuan, Nama..." oninput="renderTransactionTable()" />
           <select id="filterMonth" onchange="renderTransactionTable()">
             <option value="ALL">Semua Bulan</option>
             <option value="01">Januari</option><option value="02">Februari</option>
@@ -296,13 +386,21 @@
           <select id="filterStatus" onchange="renderTransactionTable()">
             <option value="ALL">Semua Status Keuangan</option>
             <option value="SELESAI">Selesai / Clean</option>
-            <option value="BRUTO_MASUK">Dana Masuk (Belum Setor Kewajiban)</option>
+            <option value="BRUTO_MASUK">Dana Masuk (Belum Setor)</option>
             <option value="BELUM_CAIR">Belum Cair</option>
           </select>
           <select id="filterBerkas" onchange="renderTransactionTable()">
             <option value="ALL">Semua Status Berkas</option>
-            <option value="LENGKAP">Berkas Utama Lengkap (SPT+SPD)</option>
+            <option value="LENGKAP">Berkas Utama Lengkap</option>
             <option value="KURANG">Berkas Belum Lengkap</option>
+          </select>
+          <select id="sortOrder" onchange="renderTransactionTable()" style="border-color: var(--ocean); font-weight: 600;">
+            <option value="DATE_ASC">⇅ Tgl: Terlama → Terbaru</option>
+            <option value="DATE_DESC" selected>⇅ Tgl: Terbaru → Terlama</option>
+            <option value="NOMINAL_DESC">⇅ Nominal: Terbesar → Terkecil</option>
+            <option value="NOMINAL_ASC">⇅ Nominal: Terkecil → Terbesar</option>
+            <option value="SPT_ASC">⇅ No. SPT: A → Z</option>
+            <option value="SPT_DESC">⇅ No. SPT: Z → A</option>
           </select>
         </div>
       </div>
@@ -358,15 +456,15 @@
           </div>
           <div class="card" style="background: var(--bg-input);">
             <div class="text-xs text-muted">TOTAL BRUTO MASUK</div>
-            <div class="font-bold mt-1" style="font-size: 1.25rem; color: var(--accent);" id="anBruto">Rp 0</div>
+            <div class="font-bold mt-1" style="font-size: 1.25rem; color: var(--sand);" id="anBruto">Rp 0</div>
           </div>
           <div class="card" style="background: var(--bg-input);">
             <div class="text-xs text-muted">TOTAL POTONGAN / PENGEMBALIAN</div>
-            <div class="font-bold mt-1" style="font-size: 1.25rem; color: var(--red);" id="anPotongan">Rp 0</div>
+            <div class="font-bold mt-1" style="font-size: 1.25rem; color: var(--cocktail);" id="anPotongan">Rp 0</div>
           </div>
           <div class="card" style="background: var(--bg-input);">
             <div class="text-xs text-muted">TOTAL NILAI BERSIH</div>
-            <div class="font-bold mt-1" style="font-size: 1.25rem; color: var(--green);" id="anBersih">Rp 0</div>
+            <div class="font-bold mt-1" style="font-size: 1.25rem; color: var(--ocean);" id="anBersih">Rp 0</div>
           </div>
         </div>
       </div>
@@ -390,12 +488,22 @@
     <section id="tabMaster" class="hidden">
       <div class="grid-2 mb-2">
         <div class="card">
-          <h4>🔗 Koneksi Google Apps Script & Keamanan</h4>
-          <p class="text-xs text-muted mb-1">Ubah URL Web App atau atur ulang PIN akun Anda di sini.</p>
+          <h4>🏷️ Identitas Nama Aplikasi & Koneksi Server</h4>
+          <p class="text-xs text-muted mb-1">Ubah nama aplikasi di header atau URL Web App Anda di sini.</p>
+          <div class="grid-2 mt-1">
+            <div>
+              <label>Nama Utama Aplikasi</label>
+              <input type="text" id="settingAppTitle" placeholder="SIM-SPPD" />
+            </div>
+            <div>
+              <label>Label Samping (Badge)</label>
+              <input type="text" id="settingAppBadge" placeholder="PRO" />
+            </div>
+          </div>
           <label class="mt-1">URL Web App Google Apps Script (/exec)</label>
           <div class="flex gap-1">
             <input type="url" id="settingApiUrl" />
-            <button type="button" class="btn-primary" onclick="updateApiUrlSetting()">Simpan</button>
+            <button type="button" class="btn-primary" onclick="saveBrandingAndApi()">Simpan</button>
           </div>
           <div class="mt-2">
             <button type="button" class="btn-secondary btn-sm" onclick="openResetModal()">🔑 Ganti PIN / Password Akun</button>
@@ -472,7 +580,7 @@
       <input type="hidden" id="f_ID_TRANSAKSI" />
 
       <div class="card mb-2" style="background: var(--bg-input);">
-        <h4 class="text-sm mb-1" style="color: var(--accent);">1. Identitas Surat & Waktu Pelaksanaan</h4>
+        <h4 class="text-sm mb-1" style="color: var(--ocean);">1. Identitas Surat & Waktu Pelaksanaan</h4>
         <div class="grid-3">
           <div>
             <label>Tahun Anggaran</label>
@@ -480,13 +588,15 @@
           </div>
           <div>
             <label>Nomor SPT</label>
-            <input type="text" id="f_NOMOR_SPT" placeholder="Contoh: 094/125/Bapperida/2026" required />
+            <input type="text" id="f_NOMOR_SPT" placeholder="Contoh: 094/125/Bapperida/2026" required oninput="checkDuplicateNomor()" />
           </div>
           <div>
             <label>Nomor SPD</label>
-            <input type="text" id="f_NOMOR_SPD" placeholder="Contoh: 094/125.a/SPD/2026" required />
+            <input type="text" id="f_NOMOR_SPD" placeholder="Contoh: 094/125.a/SPD/2026" required oninput="checkDuplicateNomor()" />
           </div>
         </div>
+
+        <div id="duplicateWarningBox" class="dup-alert hidden"></div>
 
         <div class="grid-4 mt-1">
           <div>
@@ -503,7 +613,7 @@
           </div>
           <div>
             <label>Lama (Hari)</label>
-            <input type="number" id="f_LAMA_HARI" min="1" value="1" required onchange="recalcBiaya()" />
+            <input type="number" id="f_LAMA_HARI" min="1" value="1" required onchange="recalcFromUnits()" />
           </div>
         </div>
 
@@ -535,39 +645,44 @@
         </div>
       </div>
 
+      <!-- KALKULATOR HIBRIDA PENUH (OTOMATIS + BEBAS EDIT SEMUA KOLOM) -->
       <div class="card mb-2" style="background: var(--bg-input);">
-        <h4 class="text-sm mb-1" style="color: var(--accent);">2. Rincian Biaya Bruto & Kewajiban Potongan (Mode Hibrida — Bisa Diedit Manual)</h4>
+        <div class="flex-between flex-wrap gap-1 mb-1">
+          <h4 class="text-sm" style="color: var(--ocean);">2. Rincian Biaya Bruto & Kewajiban Potongan (Semua Kolom Bisa Diedit Manual)</h4>
+          <button type="button" class="btn-secondary btn-sm" onclick="applyAutoTarif()" title="Isi ulang otomatis berdasarkan Master Tarif">↻ Hitung Ulang dari Tarif</button>
+        </div>
+
         <div class="grid-4">
           <div>
             <label>Uang Harian / Hari (Rp)</label>
-            <input type="number" id="f_UANG_HARIAN_SATUAN" value="0" oninput="recalcBiaya()" />
+            <input type="number" id="f_UANG_HARIAN_SATUAN" value="0" oninput="recalcFromUnits()" />
           </div>
           <div>
             <label>Total Uang Harian (Rp)</label>
-            <input type="number" id="f_TOTAL_UANG_HARIAN" value="0" oninput="recalcBiaya(true)" />
+            <input type="number" id="f_TOTAL_UANG_HARIAN" value="0" oninput="recalcFromComponents()" />
           </div>
           <div>
             <label>Biaya Hotel / Penginapan (Rp)</label>
-            <input type="number" id="f_BIAYA_PENGINAPAN" value="0" oninput="recalcBiaya(true)" />
+            <input type="number" id="f_BIAYA_PENGINAPAN" value="0" oninput="recalcFromComponents()" />
           </div>
           <div>
             <label>Transport / BBM / Lainnya (Rp)</label>
-            <input type="number" id="f_BIAYA_TRANSPORT" value="0" oninput="recalcBiaya(true)" />
+            <input type="number" id="f_BIAYA_TRANSPORT" value="0" oninput="recalcFromComponents()" />
           </div>
         </div>
 
         <div class="grid-3 mt-1">
           <div>
             <label>Biaya Tambahan Lainnya (Rp)</label>
-            <input type="number" id="f_BIAYA_LAINNYA" value="0" oninput="recalcBiaya(true)" />
+            <input type="number" id="f_BIAYA_LAINNYA" value="0" oninput="recalcFromComponents()" />
           </div>
           <div>
             <label>Persentase Potongan / Kewajiban (%)</label>
-            <input type="number" id="f_PERSEN_POTONGAN" step="0.1" value="10" oninput="recalcBiaya(true)" />
+            <input type="number" id="f_PERSEN_POTONGAN" step="0.1" value="10" oninput="recalcPotonganAndNet()" />
           </div>
           <div>
             <label>Basis Hitung Potongan</label>
-            <select id="f_BASIS_POTONGAN" onchange="recalcBiaya(true)">
+            <select id="f_BASIS_POTONGAN" onchange="recalcPotonganAndNet()">
               <option value="TOTAL_BRUTO">Dari Total Bruto Masuk</option>
               <option value="PENGINAPAN">Dari Biaya Penginapan Saja</option>
               <option value="MANUAL">Input Nominal Potongan Manual</option>
@@ -577,16 +692,16 @@
 
         <div class="grid-3 mt-1" style="background: var(--bg-card); padding: 0.75rem; border-radius: 10px; border: 1px solid var(--border);">
           <div>
-            <label>Total Dana Masuk Bruto (Rp)</label>
-            <input type="number" id="f_TOTAL_BRUTO" readonly style="font-weight: 800; color: var(--accent);" />
+            <label>Total Dana Masuk Bruto (Rp) ✏️</label>
+            <input type="number" id="f_TOTAL_BRUTO" value="0" oninput="recalcPotonganAndNet()" style="font-weight: 800; color: var(--sand);" />
           </div>
           <div>
-            <label>Nominal Potongan / Kewajiban (Rp)</label>
-            <input type="number" id="f_TOTAL_POTONGAN" value="0" oninput="recalcNetOnly()" style="font-weight: 800; color: var(--red);" />
+            <label>Nominal Potongan / Kewajiban (Rp) ✏️</label>
+            <input type="number" id="f_TOTAL_POTONGAN" value="0" oninput="recalcNetOnly()" style="font-weight: 800; color: var(--cocktail);" />
           </div>
           <div>
-            <label>Total Bersih Diterima (Rp)</label>
-            <input type="number" id="f_TOTAL_BERSIH" readonly style="font-weight: 800; color: var(--green);" />
+            <label>Total Bersih Diterima (Rp) ✏️</label>
+            <input type="number" id="f_TOTAL_BERSIH" value="0" style="font-weight: 800; color: var(--ocean);" />
           </div>
         </div>
 
@@ -611,7 +726,7 @@
       </div>
 
       <div class="card mb-2" style="background: var(--bg-input);">
-        <h4 class="text-sm mb-1" style="color: var(--accent);">3. Arsip Digital Google Drive (5 Slot — Format PDF atau JPG)</h4>
+        <h4 class="text-sm mb-1" style="color: var(--ocean);">3. Arsip Digital Google Drive (5 Slot — Format PDF atau JPG)</h4>
         <p class="text-xs text-muted mb-1">File otomatis dinamai rapi & masuk ke folder Tahun / Bulan / Nomor SPT di Google Drive Anda.</p>
         <div class="grid-3" id="fileSlotsContainer"></div>
       </div>
@@ -625,7 +740,7 @@
         <span class="text-xs text-muted">Data tersimpan lokal seketika & otomatis tersinkron ke Google.</span>
         <div class="flex gap-1">
           <button type="button" class="btn-secondary" onclick="closeFormModal()">Batal</button>
-          <button type="submit" class="btn-primary">💾 Simpan & Arsipkan</button>
+          <button type="submit" id="btnSubmitTx" class="btn-primary">💾 Simpan & Arsipkan</button>
         </div>
       </div>
     </form>
@@ -659,16 +774,13 @@
 <div id="toast" class="hidden"></div>
 
 <script>
-/**
- * ============================================================================
- * KONFIGURASI URL SERVER PERMANEN (TANAM URL /exec ANDA DI BAWAH INI)
- * ============================================================================
- */
-const DEFAULT_EMBEDDED_API_URL = '[https://script.google.com/macros/s/AKfycb.../exec](https://script.google.com/macros/s/AKfycb.../exec)';
+const DEFAULT_EMBEDDED_API_URL = 'https://script.google.com/macros/s/AKfycbwwM6rRHAN568o7OMFS-deWlUwgl5oyqgIb_BgkCFa5cMk_9ofrx0fGtWWYh55HdHw1/exec';
 
 const STORAGE_KEYS = {
   API_URL: 'sppd_api_url',
-  THEME: 'sppd_theme',
+  THEME: 'sppd_theme_v2',
+  APP_TITLE: 'sppd_app_title',
+  APP_BADGE: 'sppd_app_badge',
   DATA: 'sppd_transactions',
   TARIF: 'sppd_master_tarif',
   POTONGAN: 'sppd_master_potongan',
@@ -694,7 +806,8 @@ let state = {
   potongan: JSON.parse(localStorage.getItem(STORAGE_KEYS.POTONGAN) || '[]'),
   users: JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]'),
   queue: JSON.parse(localStorage.getItem(STORAGE_KEYS.QUEUE) || '[]'),
-  pendingFiles: {}
+  pendingFiles: {},
+  hasDuplicateError: false
 };
 
 if (state.tarif.length === 0) {
@@ -710,14 +823,12 @@ if (state.potongan.length === 0) {
   ];
 }
 
-// Daftarkan Service Worker PWA
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
 
-// Tombol Instal PWA di HP Android
 let deferredInstallPrompt = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -736,9 +847,60 @@ async function installPwaApp() {
   deferredInstallPrompt = null;
 }
 
+// ==================== MANAJEMEN 5 TEMA & NAMA APLIKASI ====================
+function setTheme(themeName) {
+  document.documentElement.setAttribute('data-theme', themeName);
+  localStorage.setItem(STORAGE_KEYS.THEME, themeName);
+  const s1 = document.getElementById('themeSelector');
+  const s2 = document.getElementById('loginThemeSelect');
+  if (s1) s1.value = themeName;
+  if (s2) s2.value = themeName;
+}
+
+function applyBrandingUI() {
+  const title = localStorage.getItem(STORAGE_KEYS.APP_TITLE) || 'SIM-SPPD';
+  const badge = localStorage.getItem(STORAGE_KEYS.APP_BADGE) || 'PRO';
+  const hTitle = document.getElementById('headerAppTitle');
+  const hBadge = document.getElementById('headerAppBadge');
+  const inTitle = document.getElementById('settingAppTitle');
+  const inBadge = document.getElementById('settingAppBadge');
+  if (hTitle) hTitle.textContent = title;
+  if (hBadge) hBadge.textContent = badge;
+  if (inTitle) inTitle.value = title;
+  if (inBadge) inBadge.value = badge;
+  document.title = `${title} ${badge} | Arsip & Analisis Perjalanan Dinas`;
+}
+
+// ==================== PEMBACA TANGGAL AKURAT WIB (ANTI BLANK SAAT EDIT) ====================
+function toInputDateWIB(val) {
+  if (!val) return '';
+  const str = String(val).trim();
+  // Jika sudah berformat YYYY-MM-DD murni
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+  // Jika format ISO dengan waktu (misal dari Google Sheets 2026-12-01T17:00:00.000Z)
+  const d = new Date(str);
+  if (!isNaN(d.getTime())) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(d);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(parts)) return parts;
+  }
+  // Jika format DD/MM/YYYY atau DD-MM-YYYY
+  const m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if (m) {
+    return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  }
+  return '';
+}
+
 window.addEventListener('DOMContentLoaded', () => {
-  const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
+  const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark-ocean';
+  setTheme(savedTheme);
+  applyBrandingUI();
+
   if (state.apiUrl) {
     document.getElementById('loginApiUrl').value = state.apiUrl;
     document.getElementById('settingApiUrl').value = state.apiUrl;
@@ -767,14 +929,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove('hidden');
   clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.add('hidden'), 3800);
-}
-
-function toggleTheme() {
-  const cur = document.documentElement.getAttribute('data-theme');
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem(STORAGE_KEYS.THEME, next);
+  el._t = setTimeout(() => el.classList.add('hidden'), 4200);
 }
 
 function togglePass(id) {
@@ -845,7 +1000,6 @@ function enterApp(user) {
   document.getElementById('mainApp').classList.remove('hidden');
   document.getElementById('userInfoLabel').textContent = `${user.nama} • ${user.role}`;
 
-  // Pastikan kotak pencarian selalu bersih saat baru masuk
   const searchBox = document.getElementById('filterSearch');
   if (searchBox) searchBox.value = '';
 
@@ -943,7 +1097,7 @@ async function processSyncQueue() {
   updateOnlineIndicator();
 }
 
-// ==================== NAVIGASI & RENDER VIEW ====================
+// ==================== NAVIGASI, FILTER & SORTIR ====================
 function switchTab(tabId, btn) {
   document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
   document.getElementById(tabId).classList.remove('hidden');
@@ -966,8 +1120,9 @@ function getFilteredTransactions(customMonth = null) {
   const status = document.getElementById('filterStatus').value;
   const berkas = document.getElementById('filterBerkas').value;
   const q = (document.getElementById('filterSearch').value || '').toLowerCase();
+  const sortMode = document.getElementById('sortOrder') ? document.getElementById('sortOrder').value : 'DATE_DESC';
 
-  return state.transactions.filter(t => {
+  const filtered = state.transactions.filter(t => {
     if (yr !== 'ALL' && String(t.TAHUN_ANGGARAN) !== yr) return false;
     const mStr = String(t.BULAN_ANGKA || '').padStart(2, '0');
     if (month !== 'ALL' && mStr !== month) return false;
@@ -983,6 +1138,20 @@ function getFilteredTransactions(customMonth = null) {
     }
     return true;
   });
+
+  filtered.sort((a, b) => {
+    const da = toInputDateWIB(a.TGL_BERANGKAT);
+    const db = toInputDateWIB(b.TGL_BERANGKAT);
+    if (sortMode === 'DATE_ASC') return da.localeCompare(db);
+    if (sortMode === 'DATE_DESC') return db.localeCompare(da);
+    if (sortMode === 'NOMINAL_DESC') return (Number(b.TOTAL_BRUTO) || 0) - (Number(a.TOTAL_BRUTO) || 0);
+    if (sortMode === 'NOMINAL_ASC') return (Number(a.TOTAL_BRUTO) || 0) - (Number(b.TOTAL_BRUTO) || 0);
+    if (sortMode === 'SPT_ASC') return String(a.NOMOR_SPT || '').localeCompare(String(b.NOMOR_SPT || ''), undefined, { numeric: true });
+    if (sortMode === 'SPT_DESC') return String(b.NOMOR_SPT || '').localeCompare(String(a.NOMOR_SPT || ''), undefined, { numeric: true });
+    return 0;
+  });
+
+  return filtered;
 }
 
 function updateSummaryCards() {
@@ -1020,33 +1189,83 @@ function renderTransactionTable() {
     if (t.STATUS_KEUANGAN === 'SELESAI') badge = `<span class="badge badge-clean">Selesai / Clean</span>`;
 
     const links = [
-      t.LINK_FILE_SPT ? `<a href="${t.LINK_FILE_SPT}" target="_blank" class="badge badge-clean" style="text-decoration:none;">SPT</a>` : '',
-      t.LINK_FILE_SPD ? `<a href="${t.LINK_FILE_SPD}" target="_blank" class="badge badge-clean" style="text-decoration:none;">SPD</a>` : '',
-      t.LINK_FILE_KWITANSI ? `<a href="${t.LINK_FILE_KWITANSI}" target="_blank" class="badge badge-clean" style="text-decoration:none;">Kwi</a>` : '',
-      t.LINK_FILE_TRANSFER ? `<a href="${t.LINK_FILE_TRANSFER}" target="_blank" class="badge badge-clean" style="text-decoration:none;">Trf</a>` : '',
-      t.LINK_FILE_DOKUMENTASI ? `<a href="${t.LINK_FILE_DOKUMENTASI}" target="_blank" class="badge badge-clean" style="text-decoration:none;">Dok</a>` : ''
+      t.LINK_FILE_SPT ? `<a href="${t.LINK_FILE_SPT}" target="_blank" class="badge badge-drive">SPT</a>` : '',
+      t.LINK_FILE_SPD ? `<a href="${t.LINK_FILE_SPD}" target="_blank" class="badge badge-drive">SPD</a>` : '',
+      t.LINK_FILE_KWITANSI ? `<a href="${t.LINK_FILE_KWITANSI}" target="_blank" class="badge badge-drive">Kwi</a>` : '',
+      t.LINK_FILE_TRANSFER ? `<a href="${t.LINK_FILE_TRANSFER}" target="_blank" class="badge badge-drive">Trf</a>` : '',
+      t.LINK_FILE_DOKUMENTASI ? `<a href="${t.LINK_FILE_DOKUMENTASI}" target="_blank" class="badge badge-drive">Dok</a>` : ''
     ].filter(Boolean).join(' ') || '<span class="text-xs text-muted">Kosong</span>';
+
+    const tglTampil = toInputDateWIB(t.TGL_BERANGKAT) || '-';
 
     return `
       <tr>
-        <td><div class="font-bold">${String(t.TGL_BERANGKAT || '').slice(0,10)}</div><div class="text-xs text-muted">${t.LAMA_HARI} Hari</div></td>
+        <td><div class="font-bold">${tglTampil}</div><div class="text-xs text-muted">${t.LAMA_HARI} Hari</div></td>
         <td><div class="font-bold">${t.NOMOR_SPT}</div><div class="text-xs text-muted">SPD: ${t.NOMOR_SPD}</div></td>
         <td><div class="font-bold">${t.TUJUAN_LOKASI}</div><div class="text-xs text-muted">${t.KEPERLUAN}</div></td>
-        <td class="text-right font-bold">${formatRupiah(t.TOTAL_BRUTO)}</td>
-        <td class="text-right" style="color: var(--red);">${formatRupiah(t.TOTAL_POTONGAN)}</td>
-        <td class="text-right font-bold" style="color: var(--green);">${formatRupiah(t.TOTAL_BERSIH)}</td>
+        <td class="text-right font-bold" style="color: var(--sand);">${formatRupiah(t.TOTAL_BRUTO)}</td>
+        <td class="text-right" style="color: var(--cocktail);">${formatRupiah(t.TOTAL_POTONGAN)}</td>
+        <td class="text-right font-bold" style="color: var(--ocean);">${formatRupiah(t.TOTAL_BERSIH)}</td>
         <td>${badge}</td>
         <td>${links}</td>
         <td style="white-space: nowrap;">
           ${isEditor ? `<button class="btn-secondary btn-sm" onclick="openFormModal('${t.ID_TRANSAKSI}')">✏️ Edit</button>` : ''}
-          ${isAdmin ? `<button class="btn-danger btn-sm" onclick="deleteTx('${t.ID_TRANSAKSI}')">🗑️</button>` : ''}
+          ${isAdmin ? `<button class="btn-danger btn-sm" onclick="deleteTx('${t.ID_TRANSAKSI}')" title="Hapus data & pindahkan berkas Drive ke Trash">🗑️</button>` : ''}
         </td>
       </tr>
     `;
   }).join('');
 }
 
-// ==================== FORM HIBRIDA & 5 SLOT FILE ====================
+// ==================== DETEKSI DUPLIKAT NOMOR SPT / SPD ====================
+function normalizeDocNumber(str) {
+  return String(str || '').replace(/\s+/g, '').toLowerCase();
+}
+
+function checkDuplicateNomor() {
+  const currentId = String(document.getElementById('f_ID_TRANSAKSI').value || '');
+  const sptInput = document.getElementById('f_NOMOR_SPT');
+  const spdInput = document.getElementById('f_NOMOR_SPD');
+  const warnBox = document.getElementById('duplicateWarningBox');
+
+  const normSpt = normalizeDocNumber(sptInput.value);
+  const normSpd = normalizeDocNumber(spdInput.value);
+
+  sptInput.classList.remove('input-error');
+  spdInput.classList.remove('input-error');
+
+  let dupSpt = null;
+  let dupSpd = null;
+
+  if (normSpt.length > 0) {
+    dupSpt = state.transactions.find(t => String(t.ID_TRANSAKSI) !== currentId && normalizeDocNumber(t.NOMOR_SPT) === normSpt);
+  }
+  if (normSpd.length > 0) {
+    dupSpd = state.transactions.find(t => String(t.ID_TRANSAKSI) !== currentId && normalizeDocNumber(t.NOMOR_SPD) === normSpd);
+  }
+
+  const messages = [];
+  if (dupSpt) {
+    sptInput.classList.add('input-error');
+    messages.push(`<strong>⚠️ PERINGATAN NOMOR SPT GANDA:</strong> Nomor SPT <b>"${dupSpt.NOMOR_SPT}"</b> sudah terdaftar pada tanggal <b>${toInputDateWIB(dupSpt.TGL_BERANGKAT)}</b> (Tujuan: ${dupSpt.TUJUAN_LOKASI} — ${formatRupiah(dupSpt.TOTAL_BRUTO)}).`);
+  }
+  if (dupSpd) {
+    spdInput.classList.add('input-error');
+    messages.push(`<strong>⚠️ PERINGATAN NOMOR SPD GANDA:</strong> Nomor SPD <b>"${dupSpd.NOMOR_SPD}"</b> sudah terdaftar pada tanggal <b>${toInputDateWIB(dupSpd.TGL_BERANGKAT)}</b> (Tujuan: ${dupSpd.TUJUAN_LOKASI}).`);
+  }
+
+  if (messages.length > 0) {
+    state.hasDuplicateError = true;
+    warnBox.innerHTML = messages.join('<br/>') + '<br/><span class="text-xs">Penyimpanan diblokir agar tidak ganda. Gunakan tombol Edit pada data lama jika ingin memperbarui nilainya.</span>';
+    warnBox.classList.remove('hidden');
+  } else {
+    state.hasDuplicateError = false;
+    warnBox.classList.add('hidden');
+    warnBox.innerHTML = '';
+  }
+}
+
+// ==================== FORM HIBRIDA PENUH & 5 SLOT FILE ====================
 const FILE_SLOTS = [
   { key: 'spt', field: 'LINK_FILE_SPT', label: '1. Scan SPT (PDF/JPG)' },
   { key: 'spd', field: 'LINK_FILE_SPD', label: '2. Scan SPD Visum (PDF/JPG)' },
@@ -1055,10 +1274,16 @@ const FILE_SLOTS = [
   { key: 'dokumentasi', field: 'LINK_FILE_DOKUMENTASI', label: '5. Dokumentasi Foto (JPG)' }
 ];
 
+const DATE_FIELDS = ['TGL_SPT', 'TGL_BERANGKAT', 'TGL_KEMBALI', 'TGL_CAIR_BRUTO', 'TGL_SETOR_POTONGAN'];
+
 function openFormModal(editId = null) {
   state.pendingFiles = {};
+  state.hasDuplicateError = false;
   const form = document.getElementById('txForm');
   form.reset();
+  document.getElementById('duplicateWarningBox').classList.add('hidden');
+  document.getElementById('f_NOMOR_SPT').classList.remove('input-error');
+  document.getElementById('f_NOMOR_SPD').classList.remove('input-error');
 
   const selWil = document.getElementById('f_KATEGORI_WILAYAH');
   const uniqueWil = [...new Set(state.tarif.map(x => x.KATEGORI_WILAYAH))];
@@ -1074,7 +1299,7 @@ function openFormModal(editId = null) {
     document.getElementById('modalTitle').textContent = '✏️ Edit & Lengkapi Berkas SPT / SPD';
   } else {
     document.getElementById('modalTitle').textContent = '➕ Input Perjalanan Dinas Baru';
-    const today = new Date().toISOString().slice(0, 10);
+    const today = toInputDateWIB(new Date());
     document.getElementById('f_TGL_SPT').value = today;
     document.getElementById('f_TGL_BERANGKAT').value = today;
     document.getElementById('f_TGL_KEMBALI').value = today;
@@ -1087,16 +1312,22 @@ function openFormModal(editId = null) {
     return `
       <div class="file-slot ${oldUrl ? 'has-file' : ''}">
         <div class="text-xs font-bold">${s.label}</div>
-        ${oldUrl ? `<a href="${oldUrl}" target="_blank" class="text-xs" style="color: var(--green);">✅ Lihat file tersimpan</a>` : '<span class="text-xs text-muted">Belum ada file</span>'}
+        ${oldUrl ? `<a href="${oldUrl}" target="_blank" class="text-xs" style="color: var(--ocean);">✅ Lihat file tersimpan</a>` : '<span class="text-xs text-muted">Belum ada file</span>'}
         <input type="file" accept=".pdf,image/jpeg,image/png" onchange="handleFileSelect(event, '${s.key}')" style="padding: 0.35rem; font-size: 0.75rem;" />
       </div>
     `;
   }).join('');
 
   if (existing) {
+    // Isi semua field lama secara utuh, termasuk tanggal dengan konversi WIB agar tidak pernah blank
     Object.keys(existing).forEach(k => {
       const el = document.getElementById('f_' + k);
-      if (el) el.value = String(existing[k]).includes('T00:') ? String(existing[k]).slice(0,10) : existing[k];
+      if (!el) return;
+      if (DATE_FIELDS.includes(k)) {
+        el.value = toInputDateWIB(existing[k]);
+      } else {
+        el.value = existing[k];
+      }
     });
     if (existing.DETAIL_POTONGAN_JSON) {
       try {
@@ -1105,6 +1336,7 @@ function openFormModal(editId = null) {
         if (dp.basis) document.getElementById('f_BASIS_POTONGAN').value = dp.basis;
       } catch (e) {}
     }
+    // Pertahankan nilai rupiah tersimpan tanpa menimpanya secara paksa
   } else {
     applyAutoTarif();
   }
@@ -1130,14 +1362,21 @@ function handleFileSelect(e, slotKey) {
 }
 
 function calcDurationAndTarif() {
-  const d1 = new Date(document.getElementById('f_TGL_BERANGKAT').value);
-  const d2 = new Date(document.getElementById('f_TGL_KEMBALI').value);
-  if (!isNaN(d1) && !isNaN(d2) && d2 >= d1) {
-    const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
-    document.getElementById('f_LAMA_HARI').value = diff;
-    document.getElementById('f_TAHUN_ANGGARAN').value = d1.getFullYear();
+  const v1 = document.getElementById('f_TGL_BERANGKAT').value;
+  const v2 = document.getElementById('f_TGL_KEMBALI').value;
+  if (v1 && v2) {
+    const d1 = new Date(v1 + 'T00:00:00');
+    const d2 = new Date(v2 + 'T00:00:00');
+    if (!isNaN(d1) && !isNaN(d2) && d2 >= d1) {
+      const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+      document.getElementById('f_LAMA_HARI').value = diff;
+      document.getElementById('f_TAHUN_ANGGARAN').value = d1.getFullYear();
+    }
   }
-  applyAutoTarif();
+  // Hanya hitung ulang otomatis jika ini input baru; jika sedang edit, pertahankan nilai rupiah lama kecuali user klik tombol Hitung Ulang
+  if (!document.getElementById('f_ID_TRANSAKSI').value) {
+    applyAutoTarif();
+  }
 }
 
 function applyAutoTarif() {
@@ -1154,26 +1393,31 @@ function applyAutoTarif() {
     const malam = Math.max(0, lama - 1);
     document.getElementById('f_BIAYA_PENGINAPAN').value = (match.PAGU_PENGINAPAN || 0) * malam;
   }
-  recalcBiaya(false);
+  recalcFromUnits();
 }
 
-function recalcBiaya(manualOverride = false) {
+function recalcFromUnits() {
   const lama = Number(document.getElementById('f_LAMA_HARI').value) || 1;
   const satuan = Number(document.getElementById('f_UANG_HARIAN_SATUAN').value) || 0;
-  if (!manualOverride) {
-    document.getElementById('f_TOTAL_UANG_HARIAN').value = lama * satuan;
-  }
+  document.getElementById('f_TOTAL_UANG_HARIAN').value = lama * satuan;
+  recalcFromComponents();
+}
 
+function recalcFromComponents() {
   const totHarian = Number(document.getElementById('f_TOTAL_UANG_HARIAN').value) || 0;
   const hotel = Number(document.getElementById('f_BIAYA_PENGINAPAN').value) || 0;
   const trans = Number(document.getElementById('f_BIAYA_TRANSPORT').value) || 0;
   const lain = Number(document.getElementById('f_BIAYA_LAINNYA').value) || 0;
+  document.getElementById('f_TOTAL_BRUTO').value = totHarian + hotel + trans + lain;
+  recalcPotonganAndNet();
+}
 
-  const bruto = totHarian + hotel + trans + lain;
-  document.getElementById('f_TOTAL_BRUTO').value = bruto;
-
+function recalcPotonganAndNet() {
+  const bruto = Number(document.getElementById('f_TOTAL_BRUTO').value) || 0;
+  const hotel = Number(document.getElementById('f_BIAYA_PENGINAPAN').value) || 0;
   const basis = document.getElementById('f_BASIS_POTONGAN').value;
   const persen = Number(document.getElementById('f_PERSEN_POTONGAN').value) || 0;
+
   if (basis === 'TOTAL_BRUTO') {
     document.getElementById('f_TOTAL_POTONGAN').value = Math.round(bruto * (persen / 100));
   } else if (basis === 'PENGINAPAN') {
@@ -1190,6 +1434,12 @@ function recalcNetOnly() {
 
 async function handleSaveTxForm(e) {
   e.preventDefault();
+  checkDuplicateNomor();
+  if (state.hasDuplicateError) {
+    showToast('⛔ Penyimpanan ditolak: Nomor SPT atau SPD sudah terdaftar!');
+    return;
+  }
+
   const tglBerangkat = document.getElementById('f_TGL_BERANGKAT').value;
   const bulanAngka = tglBerangkat ? tglBerangkat.split('-')[1] : '01';
   const existingId = document.getElementById('f_ID_TRANSAKSI').value;
@@ -1258,19 +1508,21 @@ async function handleSaveTxForm(e) {
 }
 
 async function deleteTx(id) {
-  if (!confirm('Yakin menghapus data SPT/SPD ini?')) return;
+  if (!confirm('Hapus data SPT/SPD ini? File di Google Drive juga akan dipindahkan ke folder Sampah (Trash).')) return;
   state.transactions = state.transactions.filter(t => String(t.ID_TRANSAKSI) !== String(id));
   localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(state.transactions));
   refreshAllViews();
 
   const payload = { action: 'deleteTransaction', id };
   if (navigator.onLine && state.apiUrl) {
-    await callApi(payload);
-    showToast('🗑️ Data dihapus dari database.');
+    showToast('🗑️ Menghapus data & memindahkan berkas Drive ke Trash...');
+    const res = await callApi(payload);
+    showToast('✅ ' + (res.message || 'Data dihapus & berkas dipindahkan ke Trash Drive.'));
   } else {
     state.queue.push(payload);
     localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(state.queue));
     updateOnlineIndicator();
+    showToast('💾 Dihapus lokal. Berkas Drive akan dipindahkan ke Trash saat online.');
   }
 }
 
@@ -1316,7 +1568,7 @@ function renderAnalisis() {
       `).join('');
 
   document.getElementById('pendingChecklistContainer').innerHTML = pendingItems.length === 0
-    ? '<p class="text-xs" style="color: var(--green);">🎉 Semua SPT pada periode ini sudah cair, lunas kewajiban, dan lengkap berkasnya!</p>'
+    ? '<p class="text-xs" style="color: var(--ocean);">🎉 Semua SPT pada periode ini sudah cair, lunas kewajiban, dan lengkap berkasnya!</p>'
     : pendingItems.map(p => {
         const issues = [];
         if (p.STATUS_KEUANGAN === 'BELUM_CAIR') issues.push('Dana belum cair');
@@ -1329,7 +1581,7 @@ function renderAnalisis() {
               <strong class="text-xs">${p.NOMOR_SPT} — ${p.TUJUAN_LOKASI}</strong>
               <button class="btn-secondary btn-sm" onclick="openFormModal('${p.ID_TRANSAKSI}')">Tindak Lanjuti</button>
             </div>
-            <div class="text-xs mt-1" style="color: var(--accent);">• ${issues.join(' • ')}</div>
+            <div class="text-xs mt-1" style="color: var(--sand);">• ${issues.join(' • ')}</div>
           </div>
         `;
       }).join('');
@@ -1349,11 +1601,19 @@ function exportCsvAnalisis() {
 }
 
 // ==================== PENGATURAN MASTER ====================
-function updateApiUrlSetting() {
+function saveBrandingAndApi() {
+  const title = document.getElementById('settingAppTitle').value.trim() || 'SIM-SPPD';
+  const badge = document.getElementById('settingAppBadge').value.trim() || 'PRO';
   const url = document.getElementById('settingApiUrl').value.trim();
-  state.apiUrl = url;
-  localStorage.setItem(STORAGE_KEYS.API_URL, url);
-  showToast('✅ URL Server diperbarui.');
+
+  localStorage.setItem(STORAGE_KEYS.APP_TITLE, title);
+  localStorage.setItem(STORAGE_KEYS.APP_BADGE, badge);
+  if (url) {
+    state.apiUrl = url;
+    localStorage.setItem(STORAGE_KEYS.API_URL, url);
+  }
+  applyBrandingUI();
+  showToast('✅ Nama aplikasi & URL Server diperbarui.');
 }
 
 function renderMasterSettings() {
