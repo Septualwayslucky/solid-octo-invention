@@ -1279,7 +1279,7 @@ const DATE_FIELDS = ['TGL_SPT', 'TGL_BERANGKAT', 'TGL_KEMBALI', 'TGL_CAIR_BRUTO'
 function openFormModal(editId = null) {
   state.pendingFiles = {};
   state.hasDuplicateError = false;
-  const form = document.getElementById('txForm');
+  document.getElementById('f_ID_TRANSAKSI').value = '';
   form.reset();
   document.getElementById('duplicateWarningBox').classList.add('hidden');
   document.getElementById('f_NOMOR_SPT').classList.remove('input-error');
